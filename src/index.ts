@@ -43,6 +43,7 @@ export type { FieldError } from './shared/errors/SchemaValidationError';
 export {
   calcMod11,
   isValidCnpj,
+  calcCnpjDv,
   formatCnpj,
   cleanCnpj,
   isValidCpf,

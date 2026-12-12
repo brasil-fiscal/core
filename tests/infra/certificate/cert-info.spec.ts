@@ -31,6 +31,18 @@ describe('certInfo', () => {
     assert.equal(info.tipoDocumento, 'CNPJ');
   });
 
+  it('deve separar CNPJ alfanumerico do nome', () => {
+    const { pfx, password } = generateTestCertificate({
+      cn: 'EMPRESA NOVA LTDA:12ABC34501DE35'
+    });
+
+    const info = certInfo(pfx, password);
+
+    assert.equal(info.titular, 'EMPRESA NOVA LTDA');
+    assert.equal(info.documento, '12ABC34501DE35');
+    assert.equal(info.tipoDocumento, 'CNPJ');
+  });
+
   it('deve identificar CPF de e-CPF', () => {
     const { pfx, password } = generateTestCertificate({
       cn: 'RAPHAEL SERAFIM:52998224725'

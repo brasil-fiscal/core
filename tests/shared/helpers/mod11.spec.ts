@@ -20,4 +20,9 @@ describe('calcMod11', () => {
       assert.ok(result >= 0 && result <= 9, `mod11(${val}) = ${result} fora do range`);
     }
   });
+
+  it('letra vale codigo ASCII - 48, para chave com CNPJ alfanumerico (A = 17)', () => {
+    // 'A' * 2 + 1 * 3 = 37; 37 % 11 = 4; DV = 11 - 4 = 7
+    assert.strictEqual(calcMod11('1A'), 7);
+  });
 });
