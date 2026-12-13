@@ -39,12 +39,12 @@ function readField(dn: string, field: string): string | undefined {
  * Dados de um certificado A1 ja carregado em PEM.
  *
  * Nos certificados ICP-Brasil o CN do titular vem como `NOME:DOCUMENTO` — dai
- * saem `titular` e `documento` (CNPJ com 14 digitos, CPF com 11).
+ * saem `titular` e `documento` (CNPJ com 14 posicoes, alfanumerico ou nao; CPF com 11).
  */
 export function parseCertificateInfo(certPem: string): CertificateInfo {
   const cert = new X509Certificate(certPem);
   const cn = readField(cert.subject, 'CN') ?? '';
-  const match = cn.match(/^(.*?):(\d{11}|\d{14})$/);
+  const match = cn.match(/^(.*?):(\d{11}|[0-9A-Z]{12}\d{2})$/);
 
   const documento = match?.[2];
   const notAfter = new Date(cert.validTo);

@@ -1,9 +1,10 @@
 /**
  * Calcula o digito verificador usando modulo 11 com pesos de 2 a 9.
- * Usado na chave de acesso de DFe e em validacoes de CNPJ.
+ * Usado na chave de acesso de DFe. Letra (CNPJ alfanumerico na chave) vale o
+ * codigo ASCII - 48, como no DV do CNPJ; para digitos o resultado nao muda.
  */
 export function calcMod11(value: string): number {
-  const digits = value.split('').map(Number);
+  const digits = value.split('').map((c) => c.charCodeAt(0) - 48);
   let weight = 2;
   let sum = 0;
 

@@ -5,7 +5,7 @@
 export type CertificateInfo = {
   /** Nome do titular (CN sem o documento). */
   readonly titular: string;
-  /** CNPJ (14 digitos) ou CPF (11) do titular, quando presente no CN. */
+  /** CNPJ (14 posicoes, pode ser alfanumerico) ou CPF (11) do titular, quando presente no CN. */
   readonly documento?: string;
   readonly tipoDocumento?: 'CNPJ' | 'CPF';
   /** CN da autoridade certificadora emissora. */
