@@ -55,4 +55,18 @@ describe('canonicalize', () => {
     assert.ok(!result.includes('<?xml'));
     assert.ok(result.startsWith('<NFe'));
   });
+
+  it('should drop whitespace before > and /> (XML assinado por terceiros)', () => {
+    const xml =
+      '<SignedInfo xmlns="http://www.w3.org/2000/09/xmldsig#">' +
+      '<CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" />' +
+      '<Reference URI="#NFe1" ><DigestValue>abc</DigestValue></Reference></SignedInfo>';
+    assert.strictEqual(
+      canonicalize(xml),
+      '<SignedInfo xmlns="http://www.w3.org/2000/09/xmldsig#">' +
+        '<CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315">' +
+        '</CanonicalizationMethod><Reference URI="#NFe1"><DigestValue>abc</DigestValue></Reference>' +
+        '</SignedInfo>'
+    );
+  });
 });
